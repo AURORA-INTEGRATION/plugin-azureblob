@@ -1,0 +1,18 @@
+kind: python_service
+id: common.connectors.azureblob.downloadBlob
+name: Azure Blob — Download
+description: Download a blob. Returns body (bytes) and size.
+script: connectors/azureblob/operations/downloadBlob/downloadBlob.py
+input:
+  azureblob_alias: { type: string, required: true, description: Azure Blob connector instance alias. }
+  container: { type: string, required: true, description: Container name. }
+  blob: { type: string, required: true, description: Blob name. }
+output:
+  body: { type: any, description: Blob bytes. }
+  size: { type: integer }
+ui:
+  mode: form
+  operation: downloadBlob
+  fields:
+    - { name: container, label: Container, type: text, required: true }
+    - { name: blob, label: Blob, type: text, required: true }

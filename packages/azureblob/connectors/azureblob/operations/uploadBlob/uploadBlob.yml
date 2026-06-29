@@ -1,0 +1,21 @@
+kind: python_service
+id: common.connectors.azureblob.uploadBlob
+name: Azure Blob — Upload
+description: Upload a blob (string or bytes), overwriting by default.
+script: connectors/azureblob/operations/uploadBlob/uploadBlob.py
+input:
+  azureblob_alias: { type: string, required: true, description: Azure Blob connector instance alias. }
+  container: { type: string, required: true, description: Container name. }
+  blob: { type: string, required: true, description: Blob name (path). }
+  data: { type: any, required: true, description: Content (string or bytes). }
+output:
+  container: { type: string }
+  blob: { type: string }
+  ok: { type: boolean }
+ui:
+  mode: form
+  operation: uploadBlob
+  fields:
+    - { name: container, label: Container, type: text, required: true }
+    - { name: blob, label: Blob, type: text, required: true }
+    - { name: data, label: Data, type: code }

@@ -1,0 +1,6 @@
+name: azureblob
+version: 1.0.0
+description: Azure Blob Storage — upload/download/list blobs via azure-storage-blob.
+hidden: true
+dependencies:
+  - azure-storage-blob

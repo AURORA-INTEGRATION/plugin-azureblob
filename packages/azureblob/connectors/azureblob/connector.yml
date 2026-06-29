@@ -1,0 +1,32 @@
+kind: connector
+id: common.connectors.azureblob
+type: azureblob
+name: Azure Blob
+description: Azure Blob Storage — upload/download/list blobs via azure-storage-blob.
+icon: Container
+fields:
+  connection_string:
+    type: string
+    required: false
+    secret: true
+    description: Storage account connection string (simplest auth).
+  account_url:
+    type: string
+    required: false
+    description: Account URL (https://acct.blob.core.windows.net) — use with sas_token.
+  sas_token:
+    type: string
+    required: false
+    secret: true
+    description: SAS token (with account_url).
+
+# ── Studio metadata (ignored by the engine validator) ──
+client: connectors/azureblob/client.py
+operations:
+  - common.connectors.azureblob.uploadBlob
+  - common.connectors.azureblob.downloadBlob
+  - common.connectors.azureblob.listBlobs
+ui:
+  color: "#0078d4"
+  group: Storage
+  menu: Azure Blob

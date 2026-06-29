@@ -1,0 +1,17 @@
+kind: python_service
+id: common.connectors.azureblob.listBlobs
+name: Azure Blob — List
+description: List blobs in a container under an optional prefix.
+script: connectors/azureblob/operations/listBlobs/listBlobs.py
+input:
+  azureblob_alias: { type: string, required: true, description: Azure Blob connector instance alias. }
+  container: { type: string, required: true, description: Container name. }
+  prefix: { type: string, required: false, description: Name prefix filter. }
+output:
+  blobs: { type: any, description: Array of objects with name, size, last_modified. }
+ui:
+  mode: form
+  operation: listBlobs
+  fields:
+    - { name: container, label: Container, type: text, required: true }
+    - { name: prefix, label: Prefix, type: text }
